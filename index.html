@@ -1,0 +1,475 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12:12 • Meri Pyaari Bachi ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fff0f3 0%, #ffe3e8 50%, #ffd1dc 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #4a1525;
+        }
+        .font-romantic {
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        /* Floating Hearts Background */
+        .heart-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            animation: floatUp linear infinite;
+            opacity: 0.6;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0.7; }
+            100% { transform: translateY(-110vh) rotate(360deg) scale(1.2); opacity: 0; }
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.15);
+        }
+
+        /* Polaroid Frame */
+        .polaroid {
+            background: white;
+            padding: 12px 12px 35px 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+            border-radius: 6px;
+            transition: transform 0.3s ease;
+        }
+        .polaroid:hover {
+            transform: scale(1.03) rotate(0deg) !important;
+        }
+
+        /* Envelope Animation */
+        .envelope-wrapper {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .envelope-wrapper:hover {
+            transform: scale(1.04);
+        }
+
+        /* Pulse Glow */
+        .pulse-btn {
+            animation: pulseGlow 2s infinite;
+        }
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(255, 77, 109, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 77, 109, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 77, 109, 0); }
+        }
+
+        /* Hide sections smoothly */
+        .section-hidden {
+            display: none;
+            opacity: 0;
+        }
+        .section-visible {
+            display: block;
+            animation: fadeIn 0.8s ease forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="relative selection:bg-pink-300 selection:text-pink-900">
+
+    <!-- Background Romantic Audio (Upload your song as song.mp3 on GitHub) -->
+    <audio id="bgMusic" src="song.mp3" loop preload="auto"></audio>
+
+    <!-- Floating Music Toggle Button -->
+    <button type="button" id="musicBtn" onclick="toggleMusic()" title="Play/Pause Romantic Song"
+            class="fixed top-4 right-4 z-50 bg-white/85 backdrop-blur-md border border-pink-200 text-pink-600 px-3.5 py-2 rounded-full shadow-lg flex items-center gap-1.5 text-xs font-semibold transition transform active:scale-95 hover:bg-pink-50">
+        <span id="musicIcon">🎵</span>
+        <span id="musicLabel">Play Song</span>
+    </button>
+
+    <!-- Floating Hearts Container -->
+    <div class="heart-bg" id="heartBg"></div>
+
+    <!-- Main Container -->
+    <main class="relative z-10 max-w-lg mx-auto px-4 py-8 min-h-screen flex flex-col justify-center items-center">
+
+        <!-- STAGE 1: 12:12 Welcome & Envelope -->
+        <section id="stage1" class="w-full text-center section-visible">
+            <div class="inline-block bg-pink-600 text-white text-xs font-semibold px-4 py-1.5 rounded-full shadow-md mb-4 tracking-widest uppercase">
+                ✨ Date: 12 • Time: 12:12 ✨
+            </div>
+            
+            <h1 class="font-romantic text-5xl md:text-6xl text-pink-600 font-bold mb-3 drop-shadow-sm">
+                Mera Pyaara Bacha...
+            </h1>
+            <p class="text-pink-900/80 text-sm md:text-base mb-8 px-2">
+                Aaj 12 tarikh hai, aur 12:12 ka waqt... Kehte hain is waqt maangi hui har dua qubool hoti hai. Meri ek hi dua hai — <b>Sirf Aap</b>.
+            </p>
+
+            <!-- Interactive Envelope -->
+            <div onclick="openLetter()" class="envelope-wrapper glass-card rounded-3xl p-8 mx-auto max-w-sm border-2 border-pink-200 relative overflow-hidden">
+                <div class="text-6xl mb-4 animate-bounce">💌</div>
+                <h2 class="text-xl font-semibold text-pink-700 mb-2">Meri Baby Ke Liye Ek Chota Sa Khat</h2>
+                <p class="text-xs text-pink-600/80 mb-5">Tap karke dil ki baat padho, mera babu...</p>
+                <button type="button" onclick="openLetter(); event.stopPropagation();" class="bg-gradient-to-r from-pink-500 to-rose-500 text-white font-medium px-6 py-2.5 rounded-full shadow-lg pulse-btn text-sm">
+                    Open Karein, My Sweetheart ❤️
+                </button>
+            </div>
+        </section>
+
+        <!-- STAGE 2: Interactive Memories & Blush Meter -->
+        <section id="stage2" class="w-full section-hidden space-y-6">
+            
+            <!-- Nickname Pill Cloud -->
+            <div class="glass-card rounded-3xl p-6 text-center">
+                <p class="text-xs uppercase tracking-wider text-pink-500 font-semibold mb-3">Aap Mere Sab Kuch Ho</p>
+                <div class="flex flex-wrap justify-center gap-2" id="nicknameContainer">
+                    <button type="button" onclick="blushEffect('pyaara_bacha', 'Mera Pyaara Bacha 🥺❤️')" class="bg-pink-100 hover:bg-pink-200 text-pink-800 text-xs font-medium px-3 py-1.5 rounded-full transition transform active:scale-95">Mera Pyaara Bacha</button>
+                    <button type="button" onclick="blushEffect('baby', 'Meri Baby 😘✨')" class="bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-medium px-3 py-1.5 rounded-full transition transform active:scale-95">Meri Baby</button>
+                    <button type="button" onclick="blushEffect('babu', 'Mera Babu 🥰💕')" class="bg-pink-100 hover:bg-pink-200 text-pink-800 text-xs font-medium px-3 py-1.5 rounded-full transition transform active:scale-95">Mera Babu</button>
+                    <button type="button" onclick="blushEffect('sweetheart', 'My Sweetheart 💖🌹')" class="bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-medium px-3 py-1.5 rounded-full transition transform active:scale-95">My Sweetheart</button>
+                    <button type="button" onclick="blushEffect('pyaari_bachi', 'Meri Pyaari Bachi 🌸🧸')" class="bg-pink-100 hover:bg-pink-200 text-pink-800 text-xs font-medium px-3 py-1.5 rounded-full transition transform active:scale-95">Meri Pyaari Bachi</button>
+                    <button type="button" onclick="blushEffect('sona', 'Mera Sona ✨👑')" class="bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-medium px-3 py-1.5 rounded-full transition transform active:scale-95">Mera Sona</button>
+                    <button type="button" onclick="blushEffect('chota_bacha', 'Mera Chota Bacha 🐣💞')" class="bg-pink-100 hover:bg-pink-200 text-pink-800 text-xs font-medium px-3 py-1.5 rounded-full transition transform active:scale-95">Mera Chota Bacha</button>
+                </div>
+                <div class="mt-4 bg-pink-50/90 border border-pink-200/80 rounded-2xl px-4 py-3 min-h-[58px] flex items-center justify-center">
+                    <p id="nicknameResponse" class="text-xs md:text-sm text-pink-700 font-medium italic leading-relaxed transition-opacity duration-200">
+                        (Apne kisi bhi naam pe tap karo, mera sona... har naam mein ek pyaara sa raaz chhupa hai! 💌)
+                    </p>
+                </div>
+            </div>
+
+            <!-- Interactive Photo Polaroid Gallery -->
+            <div class="glass-card rounded-3xl p-6 text-center">
+                <h2 class="font-romantic text-3xl text-pink-600 font-bold mb-1">Duniya Ki Sabse Khoobsurat Ladki</h2>
+                <p class="text-xs text-pink-700/80 mb-5">Photo pe tap karke dekho main aapke baare mein kya sochta hu...</p>
+                
+                <div id="photoCard" onclick="nextPhoto()" class="polaroid max-w-xs mx-auto cursor-pointer select-none transform -rotate-1">
+                    <div class="aspect-[4/5] w-full overflow-hidden rounded bg-pink-100 relative">
+                        <img id="galleryImg" src="1000012012.jpg" alt="Meri Pyaari Bachi" 
+                             onerror="handleImgError(this)"
+                             class="w-full h-full object-cover transition-opacity duration-300">
+                    </div>
+                    <p id="photoCaption" class="font-romantic text-xl text-pink-700 mt-3 px-2">
+                        "Saree mein toh aap bilkul pari lagti ho, meri baby! ❤️"
+                    </p>
+                    <span id="photoCounter" class="text-[11px] text-gray-400 block mt-1">Tap photo for next (1/5)</span>
+                </div>
+            </div>
+
+            <!-- Interactive Love & Blush Tapper -->
+            <div class="glass-card rounded-3xl p-6 text-center">
+                <h3 class="text-base font-semibold text-pink-800 mb-1">Mera Chota Bacha Blush Kar Raha Hai? 🙈</h3>
+                <p class="text-xs text-pink-700/80 mb-4">Neeche diye dil pe tap karke dekho mera pyaar kitna hai!</p>
+                
+                <button type="button" onclick="increaseLove()" class="text-5xl transition transform active:scale-125 hover:scale-110 focus:outline-none select-none">
+                    💖
+                </button>
+                
+                <div class="w-full bg-pink-100 rounded-full h-3 mt-4 overflow-hidden border border-pink-200">
+                    <div id="loveBar" class="bg-gradient-to-r from-pink-500 to-rose-600 h-3 rounded-full transition-all duration-300" style="width: 20%"></div>
+                </div>
+                <p id="loveMeterText" class="text-xs font-medium text-pink-700 mt-2">
+                    Love Level: 20% (Aur tap karo, mera babu!)
+                </p>
+            </div>
+
+            <!-- Continue to Proposal Button -->
+            <div class="text-center pt-2 pb-6">
+                <button type="button" onclick="showProposal()" class="bg-gradient-to-r from-rose-500 to-pink-600 text-white font-semibold px-8 py-3.5 rounded-full shadow-xl pulse-btn text-sm md:text-base">
+                    Ab Dil Ki Sabse Badi Baat... 💍✨
+                </button>
+            </div>
+        </section>
+
+        <!-- STAGE 3: The 7 Janam Proposal & WhatsApp Redirect -->
+        <section id="stage3" class="w-full section-hidden">
+            <div class="glass-card rounded-3xl p-7 md:p-8 text-center border-2 border-pink-300 relative">
+                
+                <div class="text-5xl mb-3">💍❤️✨</div>
+                <span class="text-xs font-bold tracking-widest text-rose-500 uppercase">12 Date • 12:12 Wish</span>
+                
+                <h2 class="font-romantic text-4xl md:text-5xl text-pink-600 font-bold mt-2 mb-5">
+                    Meri Jaan, Meri Pyaari Bachi...
+                </h2>
+
+                <div class="text-left bg-white/70 rounded-2xl p-5 text-sm md:text-base text-pink-950 space-y-3.5 leading-relaxed shadow-inner border border-pink-100">
+                    <p>
+                        <b>Baby, main aapse bohot pyaar karta hu.</b> Sach kahun toh shabdon mein bata pana mushkil hai ki aap mere liye kya ho.
+                    </p>
+                    <p>
+                        <b>Aap mere liye bohot important ho</b>, mera sona. Meri har subah aapke khayal se shuru hoti hai aur har raat aapki muskurahat pe khatam hoti hai.
+                    </p>
+                    <p>
+                        Log kehte hain 7 janam ka saath hota hai, par <b>mujhe aap 7 janam ya usse bhi zyada kuch hota hai toh sab janam ke liye bas aap chahiye!</b> 🥺❤️
+                    </p>
+                    <p>
+                        Hamesha mera pyaara bacha, mera chota bacha banke mere paas rahogi na? Will you be mine forever, my sweetheart? 🌹
+                    </p>
+                </div>
+
+                <!-- Special WhatsApp Instruction Box (No Yes/No buttons here) -->
+                <div class="mt-6 bg-gradient-to-r from-rose-500 to-pink-600 text-white rounded-2xl p-5 shadow-lg">
+                    <p class="text-xs uppercase tracking-wider font-semibold text-pink-100 mb-1">✨ Ek Khaas Baat ✨</p>
+                    <p class="text-sm md:text-base font-medium leading-snug mb-4">
+                        "Baby, come on WhatsApp, I have something special for you... aur aap apna answer waha kar sakte ho! 💌🥺"
+                    </p>
+                    <a href="https://wa.me/" target="_blank" class="inline-flex items-center justify-center gap-2 bg-white text-rose-600 font-bold px-6 py-3 rounded-full shadow-md hover:bg-pink-50 transition transform active:scale-95 text-sm">
+                        <span>💬</span> WhatsApp Pe Aao, Mera Babu
+                    </a>
+                </div>
+
+                <p class="font-romantic text-2xl text-pink-600 mt-6">
+                    Forever Yours, Sirf Aapka ❤️
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Blush Toast Notification -->
+    <div id="blushToast" class="fixed bottom-5 left-1/2 transform -translate-x-1/2 bg-pink-600 text-white text-xs font-medium px-5 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-50 whitespace-nowrap">
+    </div>
+
+    <script>
+        // 1. Floating Hearts Generator
+        const heartBg = document.getElementById('heartBg');
+        const heartEmojis = ['❤️', '💖', '💕', '💗', '🌸', '✨', '🥺'];
+        
+        function createHeart() {
+            if (!heartBg) return;
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerText = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 16 + 14) + 'px';
+            heart.style.animationDuration = (Math.random() * 5 + 6) + 's';
+            heartBg.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 11000);
+        }
+        setInterval(createHeart, 650);
+
+        // 2. Stage Transitions & Music Auto-Start
+        const bgMusic = document.getElementById('bgMusic');
+        const musicIcon = document.getElementById('musicIcon');
+        const musicLabel = document.getElementById('musicLabel');
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (!bgMusic) return;
+            if (isPlaying) {
+                bgMusic.pause();
+                isPlaying = false;
+                musicIcon.innerText = '🎵';
+                musicLabel.innerText = 'Play Song';
+            } else {
+                bgMusic.play().then(() => {
+                    isPlaying = true;
+                    musicIcon.innerText = '🎶';
+                    musicLabel.innerText = 'Pause Song';
+                }).catch(() => {
+                    showToast('GitHub pe song.mp3 upload karte hi song chalega! 🎵');
+                });
+            }
+        }
+
+        function openLetter() {
+            if (bgMusic && !isPlaying) {
+                bgMusic.play().then(() => {
+                    isPlaying = true;
+                    musicIcon.innerText = '🎶';
+                    musicLabel.innerText = 'Pause Song';
+                }).catch(() => {});
+            }
+
+            document.getElementById('stage1').classList.replace('section-visible', 'section-hidden');
+            setTimeout(() => {
+                document.getElementById('stage2').classList.replace('section-hidden', 'section-visible');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 200);
+        }
+
+        function showProposal() {
+            document.getElementById('stage2').classList.replace('section-visible', 'section-hidden');
+            setTimeout(() => {
+                document.getElementById('stage3').classList.replace('section-hidden', 'section-visible');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                for (let i = 0; i < 20; i++) {
+                    setTimeout(createHeart, i * 100);
+                }
+            }, 200);
+        }
+
+        // 3. Nickname Interactive Blush Effect
+        const nicknameMessages = {
+            pyaara_bacha: [
+                "Mera pyaara bacha... jab aap hasti ho na, toh meri saari thakan ek pal mein gayab ho jaati hai! 🥺❤️",
+                "Duniya ki saari khushiyan ek taraf, aur mere pyaare bache ki ek muskurahat ek taraf! 💕"
+            ],
+            baby: [
+                "Meri baby, aap meri zindagi ki sabse khoobsurat aadat ban chuki ho... aapke bina ek pal bhi adhoora lagta hai! 😘✨",
+                "Suno meri baby, main hamesha aapka haath thaam ke chalna chahta hu, har mod pe! 🌹"
+            ],
+            babu: [
+                "Mera babu, aapko pata bhi hai aap mere liye kitne special ho? Meri har dua mein sirf aapka naam hota hai! 🥰💖",
+                "Jab bhi main udaas hota hu, bas mere babu ka khayal aate hi chehre pe smile aa jaati hai! 🌸"
+            ],
+            sweetheart: [
+                "My sweetheart, aap sirf meri pasand nahi ho, aap meri poori duniya ho... I love you endlessly! 💖👑",
+                "Har janam mein agar mujhe kisi ko chunna pade, toh main aankh band karke sirf aapko chununga, my sweetheart! ✨"
+            ],
+            pyaari_bachi: [
+                "Meri pyaari bachi, aapki ye masoomiyat aur pyaari si baatein mujhe har din aur zyada deewana bana deti hain! 🌸🧸",
+                "Bhagwan ne aapko badi fursat se banaya hai, meri pyaari bachi... bilkul kisi pari jaisi! 🥺💫"
+            ],
+            sona: [
+                "Mera sona, aap mere dil ka sabse keemti hissa ho... aapko hamesha palkon pe bitha ke rakhunga! ✨💛",
+                "Chaand bhi sharma jaaye jab mera sona muskuraaye... aap sach mein sabse pyaari ho! 🌙❤️"
+            ],
+            chota_bacha: [
+                "Mera chota bacha... main hamesha aapka khayal rakhunga, bilkul ek chote bache ki tarah laad karunga! 🐣💞",
+                "Aapki har choti-choti zid mere sar aankhon pe, mera chota bacha... bas hamesha mere paas rehna! 🫂❤️"
+            ]
+        };
+
+        const nicknameClickCounts = {};
+
+        function blushEffect(key, label) {
+            const responseEl = document.getElementById('nicknameResponse');
+            const messages = nicknameMessages[key] || ["Aap meri jaan ho! ❤️"];
+            const count = nicknameClickCounts[key] || 0;
+            const chosenMessage = messages[count % messages.length];
+            nicknameClickCounts[key] = count + 1;
+
+            responseEl.style.opacity = '0';
+            setTimeout(() => {
+                responseEl.innerHTML = `"${chosenMessage}"`;
+                responseEl.style.opacity = '1';
+            }, 150);
+
+            showToast(`${label} — Dekho kaise blush kar rahi ho! 🙈❤️`);
+            for (let i = 0; i < 6; i++) createHeart();
+        }
+
+        // 4. Interactive Photo Polaroid Switcher (Auto-detects images in GitHub repo!)
+        const captions = [
+            "Saree mein toh aap bilkul pari lagti ho, meri baby! ❤️",
+            "Ye cute si smile aur phool... mera pyaara bacha! 🌸🥺",
+            "Uff ye adaayein... mera dil le liya aapne, mera babu! 😘💕",
+            "Bina kisi filter ke bhi aap chand ka tukda ho, mera sona ✨",
+            "Aapki har ek ada mere dil mein chhap gayi hai, my sweetheart 🎨💞"
+        ];
+
+        let photoUrls = [
+            "1000012012.jpg",
+            "1000012010.jpg",
+            "1000012013.jpg",
+            "1000012014.jpg",
+            "1000012015.jpg"
+        ];
+
+        let currentPhotoIdx = 0;
+
+        // Automatically fetch all uploaded image files directly from the GitHub repository
+        async function autoLoadGitHubPhotos() {
+            try {
+                const host = window.location.hostname; // e.g., 30029174-lgtm.github.io
+                const pathParts = window.location.pathname.split('/').filter(Boolean);
+                if (host.endsWith('.github.io')) {
+                    const owner = host.split('.')[0];
+                    const repo = pathParts.length > 0 ? pathParts[0] : `${owner}.github.io`;
+                    const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/`);
+                    if (res.ok) {
+                        const files = await res.json();
+                        const imgFiles = files
+                            .filter(f => f.type === 'file' && /\.(jpe?g|png|webp|gif)$/i.test(f.name))
+                            .map(f => f.download_url);
+                        if (imgFiles.length > 0) {
+                            photoUrls = imgFiles;
+                            currentPhotoIdx = 0;
+                            const imgEl = document.getElementById('galleryImg');
+                            const countEl = document.getElementById('photoCounter');
+                            imgEl.onerror = null;
+                            imgEl.src = photoUrls[0];
+                            countEl.innerText = `Tap photo for next (1/${photoUrls.length})`;
+                        }
+                    }
+                }
+            } catch (e) {
+                // Fallback to local filenames if offline or rate-limited
+            }
+        }
+        autoLoadGitHubPhotos();
+
+        function handleImgError(img) {
+            img.onerror = null;
+            img.src = "https://placehold.co/400x500/ffd6e0/c9184a?text=Meri+Pyaari+Bachi";
+        }
+
+        function nextPhoto() {
+            currentPhotoIdx = (currentPhotoIdx + 1) % photoUrls.length;
+            const imgEl = document.getElementById('galleryImg');
+            const capEl = document.getElementById('photoCaption');
+            const countEl = document.getElementById('photoCounter');
+            const cardEl = document.getElementById('photoCard');
+
+            imgEl.style.opacity = '0.2';
+            setTimeout(() => {
+                imgEl.src = photoUrls[currentPhotoIdx];
+                capEl.innerText = `"${captions[currentPhotoIdx % captions.length]}"`;
+                countEl.innerText = `Tap photo for next (${currentPhotoIdx + 1}/${photoUrls.length})`;
+                cardEl.style.transform = currentPhotoIdx % 2 === 0 ? 'rotate(-1deg)' : 'rotate(1.5deg)';
+                imgEl.style.opacity = '1';
+            }, 180);
+
+            for (let i = 0; i < 4; i++) createHeart();
+        }
+
+        // 5. Interactive Love Meter
+        let loveLevel = 20;
+        function increaseLove() {
+            const bar = document.getElementById('loveBar');
+            const text = document.getElementById('loveMeterText');
+            
+            if (loveLevel < 100) {
+                loveLevel += 20;
+                bar.style.width = loveLevel + '%';
+                if (loveLevel < 100) {
+                    text.innerText = `Love Level: ${loveLevel}% (Aur tap karo, mera babu! 🥰)`;
+                } else {
+                    text.innerText = `Love Level: INFINITY ♾️❤️ (7 Janam se bhi zyada pyaar!)`;
+                    showToast("Mera chota bacha poora laal ho gaya blush karke! 🙈💖");
+                }
+            } else {
+                text.innerText = `Love Level: INFINITY ♾️❤️ (Sirf Aap Mere Ho!)`;
+                for (let i = 0; i < 8; i++) createHeart();
+            }
+        }
+    </script>
+</body>
+</html>
+```
